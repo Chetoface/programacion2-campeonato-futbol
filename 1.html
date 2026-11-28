@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campeonato de Fútbol</title>
+    <style>
+        :root {
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --text: #0f172a;
+            --muted: #64748b;
+            --primary: #16a34a;
+            --primary-hover: #15803d;
+            --secondary: #2563eb;
+            --secondary-hover: #1d4ed8;
+            --danger: #dc2626;
+            --danger-hover: #b91c1c;
+            --neutral: #475569;
+            --neutral-hover: #334155;
+            --border: #e2e8f0;
+            --radius: 10px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+        }
+
+        header {
+            background: linear-gradient(135deg, #14532d, #16a34a);
+            color: #ffffff;
+            padding: 24px 16px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+        }
+
+        main {
+            max-width: 920px;
+            margin: 28px auto;
+            padding: 0 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        section {
+            background-color: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px 24px;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+        }
+
+        section h3 {
+            margin: 0 0 16px 0;
+            font-size: 1.15rem;
+            color: var(--text);
+            border-bottom: 2px solid var(--bg);
+            padding-bottom: 8px;
+        }
+
+        section p {
+            margin: 0 0 12px 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        section p:last-child {
+            margin-bottom: 0;
+        }
+
+        input[type="text"] {
+            flex: 1 1 170px;
+            padding: 10px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 0.95rem;
+            color: var(--text);
+            background-color: #f8fafc;
+            transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: var(--primary);
+            background-color: #ffffff;
+            box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.15);
+        }
+
+        input[type="button"] {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 7px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: #ffffff;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+
+        input[type="button"]:active {
+            transform: scale(0.98);
+        }
+
+        input[value="guardar"] {
+            background-color: var(--primary);
+        }
+        input[value="guardar"]:hover {
+            background-color: var(--primary-hover);
+        }
+
+        input[value="listar"] {
+            background-color: var(--neutral);
+        }
+        input[value="listar"]:hover {
+            background-color: var(--neutral-hover);
+        }
+
+        input[value="VerEstadisticas"] {
+            background-color: var(--secondary);
+        }
+        input[value="VerEstadisticas"]:hover {
+            background-color: var(--secondary-hover);
+        }
+
+        input[value="Eliminar"] {
+            background-color: var(--danger);
+        }
+        input[value="Eliminar"]:hover {
+            background-color: var(--danger-hover);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+            overflow: hidden;
+            border-radius: 8px;
+        }
+
+        thead {
+            background-color: #1e293b;
+            color: #ffffff;
+        }
+
+        th, td {
+            padding: 11px 14px;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th:first-child, td:first-child {
+            text-align: left;
+            font-weight: 600;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        tbody tr:hover {
+            background-color: #ecfdf5;
+        }
+
+        #lblEstadisticas {
+            display: block;
+            background-color: #f8fafc;
+            border-left: 4px solid var(--secondary);
+            border-radius: 6px;
+            padding: 14px 18px;
+            font-size: 0.96rem;
+            color: var(--text);
+        }
+
+        #lblEstadisticas:empty {
+            display: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px 16px 28px;
+            color: var(--muted);
+        }
+
+        footer h5 {
+            margin: 0;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    
+    <header> 
+        <h1>Programacion II - Campeonato de Fútbol</h1>
+    </header>
+
+    <main>
+           <section>
+            <h3>Carga De Datos</h3>
+            <p> 
+                <input type="text" id="txtEquipo" placeholder="Equipo">
+                <input type="text" id="txtPJ" placeholder="Partidos Jugados (PJ)">
+                <input type="text" id="txtPG" placeholder="Partidos Ganados (PG)">
+                <input type="text" id="txtPP" placeholder="Partidos Perdidos (PP)">
+            </p>
+            <p>
+                <input type="text" id="txtGF" placeholder="Goles a Favor (GF)">
+                <input type="text" id="txtGC" placeholder="Goles en Contra (GC)">
+                <input type="text" id="txtPuntos" placeholder="Puntos">
+            </p>
+            <p>
+             <input type="button" value="guardar" onclick="guardar()">
+             <input type="button" value="listar" onclick="listar()">
+             <input type="button" value="VerEstadisticas" onclick="VerEstadisticas()">
+             <input type="button" value="Eliminar" onclick="Eliminar()">
+            </p>
+           </section>
+
+           <section>
+            <h3>Listado De Datos</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Equipo</th>
+                        <th>PJ</th>
+                        <th>PG</th>
+                        <th>PP</th>
+                        <th>GF</th>
+                        <th>GC</th>
+                        <th>Puntos</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+                </tbody>
+            </table>
+           </section>
+
+           <section>    
+            <h3>Estadisticas</h3>
+            <label id="lblEstadisticas"></label>
+           </section>
+    </main>
+
+    <footer>
+        <h5>Institucion Cervantes</h5>
+    </footer>
+
+    <script>
+        let listaObj = JSON.parse(localStorage.getItem("listaCampeonato")) || []
+
+        function guardar(){
+            const _txtEquipo = document.getElementById("txtEquipo")
+            const _txtPJ = document.getElementById("txtPJ")
+            const _txtPG = document.getElementById("txtPG")
+            const _txtPP = document.getElementById("txtPP")
+            const _txtGF = document.getElementById("txtGF")
+            const _txtGC = document.getElementById("txtGC")
+            const _txtPuntos = document.getElementById("txtPuntos")
+
+            const Obj = { 
+                Equipo: _txtEquipo.value,
+                PJ: parseInt(_txtPJ.value),
+                PG: parseInt(_txtPG.value),
+                PP: parseInt(_txtPP.value),
+                GF: parseInt(_txtGF.value),
+                GC: parseInt(_txtGC.value),
+                Puntos: parseInt(_txtPuntos.value)
+            }
+        
+            listaObj.push(Obj)
+            
+            localStorage.setItem("listaCampeonato", JSON.stringify(listaObj))
+            
+            alert("Los datos se guardaron correctamente")
+            
+            _txtEquipo.value = ""
+            _txtPJ.value = ""
+            _txtPG.value = ""
+            _txtPP.value = ""
+            _txtGF.value = ""
+            _txtGC.value = ""
+            _txtPuntos.value = ""
+         
+            _txtEquipo.focus()
+        }
+
+        function listar(){
+            console.log(listaObj)
+        
+            const _tbody = document.querySelector("tbody")
+            _tbody.innerHTML = ""
+            
+            listaObj.forEach(obj => {
+                _tbody.innerHTML += `
+                    <tr>
+                        <td>${obj.Equipo}</td>
+                        <td>${obj.PJ}</td>
+                        <td>${obj.PG}</td>
+                        <td>${obj.PP}</td>
+                        <td>${obj.GF}</td>
+                        <td>${obj.GC}</td>
+                        <td>${obj.Puntos}</td>
+                    </tr>
+                `
+            })
+        }
+    
+        function VerEstadisticas(){
+            if (listaObj.length === 0) {
+                const _lblEstadisticas = document.getElementById("lblEstadisticas")
+                _lblEstadisticas.innerHTML = "No hay datos cargados en el campeonato."
+                return
+            }
+
+            let cantEquipos = 0
+            let acumGF = 0
+            let acumGC = 0
+            let acumPuntos = 0
+
+            let maxPG = -1
+            let eqMaxPG = ""
+
+            let maxGF = -1
+            let eqMaxGF = ""
+
+            let minPP = 999999
+            let eqMinPP = ""
+
+            let minGC = 999999
+            let eqMinGC = ""
+
+            let contGCMenor10 = 0
+
+            listaObj.forEach(o => {
+                cantEquipos++
+                acumGF += o.GF
+                acumGC += o.GC
+                acumPuntos += o.Puntos
+
+                if (o.PG > maxPG) {
+                    maxPG = o.PG
+                    eqMaxPG = o.Equipo
+                }
+
+                if (o.GF > maxGF) {
+                    maxGF = o.GF
+                    eqMaxGF = o.Equipo
+                }
+
+                if (o.PP < minPP) {
+                    minPP = o.PP
+                    eqMinPP = o.Equipo
+                }
+
+                if (o.GC < minGC) {
+                    minGC = o.GC
+                    eqMinGC = o.Equipo
+                }
+
+                if (o.GC < 10) {
+                    contGCMenor10++
+                }
+            })
+
+            let promedioGF = acumGF / cantEquipos
+            let promedioGC = acumGC / cantEquipos
+            let mediaPuntos = acumPuntos / cantEquipos
+
+            let contSuperanMediaPuntos = 0
+            listaObj.forEach(o => {
+                if (o.Puntos > mediaPuntos) {
+                    contSuperanMediaPuntos++
+                }
+            })
+
+            const _lblEstadisticas = document.getElementById("lblEstadisticas")
+            _lblEstadisticas.innerHTML = `
+1. Cantidad de Equipos: ${cantEquipos} <br>
+2. Acumulado total de GF: ${acumGF} <br>
+3. Promedio de GF del campeonato: ${promedioGF.toFixed(2)} <br>
+4. Promedio de GC del campeonato: ${promedioGC.toFixed(2)} <br>
+5. Equipo con mayor PG: ${eqMaxPG} (${maxPG}) <br>
+6. Equipo con mayor GF: ${eqMaxGF} (${maxGF}) <br>
+7. Equipo con menor PP: ${eqMinPP} (${minPP}) <br>
+8. Equipo con menor GC: ${eqMinGC} (${minGC}) <br>
+9. Cantidad de equipos con GC menores a 10: ${contGCMenor10} <br>
+10. Cantidad de equipos que superaron la Media de Puntos: ${contSuperanMediaPuntos}
+            `
+        }
+
+        function Eliminar(){
+            localStorage.removeItem("listaCampeonato")
+            listaObj = []
+            
+            const _tbody = document.querySelector("tbody")
+            _tbody.innerHTML = ""
+
+            const _lblEstadisticas = document.getElementById("lblEstadisticas")
+            _lblEstadisticas.innerHTML = ""
+            
+            alert("Se eliminaron los datos correctamente")
+        }
+    </script>
+</body>
+</html>
